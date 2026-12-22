@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>鐵桶雪人｜陪你滾出每一分努力</title>
+<link rel="icon" href="art/41.png">
+<link rel="stylesheet" href="style.css">
+<body class="studio">
+<main>
+<section id="home">
+<div id="snow"></div>
+<header>
+<a class="logo" href="#home"><img src="art/41.png" alt="">鐵桶雪人</a>
+<nav><a href="#home">堆雪人</a><a href="#christmas">聖誕遊戲</a><a href="#gallery">貼圖圖鑑</a></nav>
+<a class="store pill">LINE 貼圖商店 ↗</a>
+</header>
+<div class="hero">
+<div class="intro"><button id="fold" aria-expanded="true">收起工具 −</button>
+<div id="build">
+<div class="tag">SNOWMAN MAKER</div>
+<h1>一起<em>堆雪人</em></h1>
+<p id="hint">按住拖曳堆出雪塊，放開再堆下一層。</p>
+<div id="parts"></div>
+<button id="rolling" aria-pressed="true">滾雪球模式・開</button>
+<a class="pill festive" href="#christmas"><img src="art/gift.png" alt="">聖誕裝扮屋 →</a>
+<a class="back" href="#gallery">貼圖圖鑑 ↗</a>
+</div>
+<div id="dress" hidden>
+<div class="tag">MERRY CHRISTMAS</div>
+<h1>聖誕<em>裝扮屋</em></h1>
+<p id="dressHint">按住拖曳掛燈，放開就收尾。</p>
+<div id="options"></div>
+<button class="editDress" data-choice="move" onclick="choose('move')">搬運與調整</button>
+<a class="back" href="#home">← 回去堆雪人</a>
+<button class="pill festive play"><img src="art/gift.png" alt="">玩聖誕接禮物 →</button>
+</div>
+<div id="controls"><div id="keepsake"><button id="saveBuddy">儲存雪人</button><button id="journal">專注紀錄</button></div>
+<section id="transform" hidden>
+<select id="objects" aria-label="選擇物件"></select>
+<label>旋轉<input id="angle" type="range" min="-180" max="180"><output></output></label>
+<label>縮放<input id="zoom" type="range" min="10" max="350"><output></output></label>
+<button id="removePart">刪除選取物件</button>
+</section>
+<label>大小 <input type="range" id="size" min="6" max="200" value="80"><output id="amount">80</output></label>
+<div class="row"><button id="undo">↶ 上一步</button><button id="reset">清空</button><button id="sound" aria-pressed="true">音效 開</button></div>
+</div>
+</div>
+<div id="stage"><canvas width="1000" height="1000" aria-label="自由堆雪畫布"></canvas>
+<div id="empty"><img src="art/5.png" alt=""><strong>小小的努力，<em>慢慢滾大</em></strong><span>按住拖曳，滾出第一顆雪球</span></div>
+<div id="brush"></div></div>
+<button id="account" class="pill">Google 登入</button><div id="encourage" role="status"></div>
+<button class="pill" id="goFocus">陪我專注 →</button>
+<button class="pill" id="makeCard">做鼓勵小卡</button><button class="pill" id="download">↓ 下載透明 PNG</button>
+<div id="notice" role="status"></div>
+</div>
+<div class="bank">
+<button class="peek" aria-label="看看另一隻雪人"><img src="art/0.png" alt=""></button>
+<button class="peek" aria-label="看看另一隻雪人"><img src="art/5.png" alt=""></button>
+<a href="#gallery">探索貼圖<b>⌄</b></a>
+</div>
+</section>
+<section id="gallery">
+<a class="pill" href="#home">← 回去堆雪人</a>
+<h2><img src="art/star.png" alt="">貼圖圖鑑<img src="art/star.png" alt=""></h2>
+<p>點一下，放大看鐵桶雪人的 40 種表情與日常。</p>
+<div id="grid"></div>
+<button class="pill" id="more">展開全部 40 張 ↓</button>
+<footer><img src="art/16.png" alt=""><h2>把鐵桶雪人帶進聊天室</h2><a class="pill store">前往 LINE 貼圖商店 ↗</a><a href="#home">回到頂端 ↑</a></footer>
+</section>
+</main>
+<section id="focusRoom" hidden>
+<button class="pill" id="leaveRoom">← 編輯雪人</button>
+<button class="pill" id="motion">暫停玩雪</button>
+<div id="clockBox">
+<h2><img src="art/star.png" alt="">鐵桶雪人陪你專注</h2>
+<button id="today"></button><div id="modes"><button id="up">正計時</button><button id="down">倒計時</button></div>
+<div id="digits">25:00</div>
+<div id="phase"></div>
+<div id="duration">
+<label>專注 <input id="minutes" type="number" aria-label="專注分鐘" value="25" min="0" max="999"> 分 <input id="seconds" type="number" aria-label="專注秒數" value="0" min="0" max="59"> 秒</label>
+<label>休息 <input id="breakMin" type="number" aria-label="休息分鐘" value="5" min="0" max="999"> 分 <input id="breakSec" type="number" aria-label="休息秒數" value="0" min="0" max="59"> 秒</label>
+</div>
+<p id="clockNote" role="status"></p>
+<button class="pill" id="runTimer">開始專注</button> <button class="pill" id="restart">重設</button>
+<div id="audioControls">
+<button id="ambience" aria-pressed="true">白噪音 開</button>
+<button id="focusSound" aria-pressed="true">聲音 開</button>
+</div>
+</div>
+<canvas id="driftSnow"></canvas><img id="friend" alt="你的雪人"><img id="toss" src="art/ball.png" alt="">
+<svg width="0" height="0" style="position:absolute"><symbol id="spade" viewBox="0 0 64 126">
+<g stroke="#191512" stroke-width="5" stroke-linejoin="round">
+<path fill="#d99558" d="M27 25H37V88H27Z"/>
+<path fill="#ffd747" fill-rule="evenodd" d="M10 6Q32 2 54 6L44 34H20ZM21 14H43L38 25H26Z"/>
+<path fill="#ed5654" d="M7 78Q32 69 57 78L60 110Q32 129 4 110Z"/>
+<path fill="#c6d7db" d="M5 103Q30 114 59 103L60 113Q32 128 4 113Z"/>
+<path d="M32 78V96M19 83V94M45 83V94" stroke-width="3" stroke-linecap="round"/></g></symbol></svg>
+<svg id="helperSpade" aria-hidden="true" hidden><use href="#spade"/></svg>
+<button id="dig" title="按住鏟子，沿雪地拖曳" aria-label="按住鏟子，沿雪地拖曳"><svg><use href="#spade"/></svg><span>拖曳鏟雪</span></button>
+</section>
+<dialog id="modal" aria-label="鐵桶雪人"><button id="close" aria-label="關閉">×</button><div id="panel"></div></dialog>
+<a id="stickerLink" class="store pill">買 LINE 貼圖 ↗</a>
+<script src="app.js"></script>
+<script src="snow-sound.js"></script><script src="sprites.js"></script><script src="progress.js"></script><script src="maker.js"></script>
+<script src="card.js"></script><script src="drops.js"></script><script src="focus.js"></script><script src="cloud.js"></script>
+</body></html>
+
+
+
+
+
+
